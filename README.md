@@ -19,6 +19,9 @@
   <img src="https://img.shields.io/badge/Audio_Processing-Librosa_(16--d_Acoustic)-008080?style=flat-square" alt="Audio">
   <img src="https://img.shields.io/badge/Lexical_Engine-FlashText_%7C_SVD-553c9a?style=flat-square" alt="Lexical">
 </p>
+
+<br>
+
 [Overview](#1-project-overview) • [Methodology](#2-end-to-end-methodology) • [Cross-Platform Results](#3-key-results--cross-platform-rankings) • [Analytical Pipelines](#4-analytical-pipelines) • [Repository Structure](#5-repository-structure) • [Reproducibility](#6-getting-started--reproducibility)
 
 </div>
@@ -49,8 +52,10 @@ This repository presents a systematic, cross-platform audit of **846 TED Talk tr
 The analytical workflow spans five integrated stages—from multimodal data ingestion and task-specific labeling to demographic fairness auditing and cross-task synthesis.
 
 <div align="center">
+  <br>
   <img src="Methodology.png" alt="End-to-End Methodology Diagram" width="100%">
-  <p><em>Figure 1: Five-stage analytical pipeline covering multi-source data integration, task-specific labeling, demographic/acoustic bias analysis, model benchmarking, and cross-task synthesis.</em></p>
+  <p><em>Figure 1: Five-stage analytical pipeline covering multi-source ingestion, task-specific labeling, demographic/acoustic bias analysis, multimodal and classical modeling, and cross-platform synthesis.</em></p>
+  <br>
 </div>
 
 ### Evaluated ASR Systems
@@ -90,31 +95,24 @@ Across all three downstream tasks, lower WER generally aligns with stronger sema
 ## 4. Analytical Pipelines
 
 ### 4.1 Exploratory Data Analysis & Corpus Profiling (`Research.ipynb`)
-
 * **Dataset Architecture:** Integrates 846 MonoTED speakers with human-verified reference transcripts, `.sph` audio recordings, platform WER tables, and speaker metadata (`Gender`, `Race`, `Language`, `Age`, `WPS`, `New Dale-Chall Readability`, and `F0mean` fundamental frequency).
 * **Statistical Diagnostics:** Conducts $1.5 \times \text{IQR}$ outlier profiling, removes collinear acoustic/length variables (`f0median`, raw duration, and raw word counts), and exports normalized text (`final_normalized_dataset.csv`) and multimodal (`combined_audio_mapping.csv`) datasets.
 
 ### 4.2 Sentiment Analysis & Multimodal Ablation (`SentimentAnalysis.ipynb`)
-
 * **Polarity Scoring & Discretization:** Computes continuous polarity scores $s \in [-1, +1]$ via `distilbert-base-uncased-finetuned-sst-2-english`, mapped into *Positive* ($s > 0.2$), *Neutral* ($\lvert s \rvert \le 0.2$), and *Negative* ($s < -0.2$). A **Sentiment Shift** is recorded whenever an ASR transcript alters the reference label.
 * **Acoustic-Text Ablation:** Evaluates classical TF-IDF baselines (Logistic Regression, Multinomial Naive Bayes, Random Forest) alongside a Random Forest ablation contrasting **768-d DistilBERT embeddings**, **16-d Librosa acoustic features** (RMS energy mean/std, pause ratio, 13 MFCC means), and **concatenated multimodal vectors**.
 
 ### 4.3 Stance Classification (`Stance_Classification.ipynb` & `Stance_Classification_ML_Algorithms.ipynb`)
-
 * **Zero-Shot vs. Dense Multilingual Embeddings:** Contrasts NLI zero-shot baselines (`facebook/bart-large-mnli` and `typeform/distilbert-base-uncased-mnli`) against dense **LaBSE** (`768-d`) and **MPNet** sentence embeddings clustered via K-Means ($k=3$) into *Supportive*, *Neutral*, and *Critical* pseudo-labels.
 * **Supervised Benchmarking:** Evaluates a class-balanced **Linear SVM** ($F_1 = 0.952 \pm 0.015$ on reference embeddings) against TF-IDF baselines (SVM, Logistic Regression, Naive Bayes, Random Forest) using a stratified `80:10:10` train/validation/test split.
 
 ### 4.4 Misinformation Alignment (`Misinformation_Information.ipynb`)
-
 * **SVD Lexicon & Alignment Metric:** Builds a $\approx 2{,}000$-term reference lexicon using TF-IDF ($1\text{--}3$ n-grams) and Truncated SVD ($\cos \ge 0.55$). Evaluates ASR lexical retention via **FlashText** keyword recall/precision, TF-IDF cosine semantic similarity, and the composite **Misinformation Alignment Score (MAS)**:
-  
   $$\text{MAS} = 0.6 \times \text{Keyword Recall} + 0.4 \times \text{Semantic Similarity}$$
-
 * **Chunk-Level Classification:** Segments transcripts into 120-word windows ($\ge 2$ lexicon hits = positive, $0$ hits = negative, $1$ hit excluded as ambiguous) and measures degradation for **Logistic Regression** ($F_1 = 0.9997$) and **XGBoost** ($F_1 = 0.9951$) across aligned ASR chunks.
 
 <details>
-<summary><strong>View Optimal Model Configurations & Hyperparameters</strong></summary>
-
+<summary><strong>View Optimal Model Configurations & Reference Benchmarks</strong></summary>
 <br>
 
 | Task | Representation / Feature Set | Optimal Classifier | Key Hyperparameters | Reference Performance |
