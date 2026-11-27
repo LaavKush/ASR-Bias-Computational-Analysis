@@ -4,13 +4,21 @@
 
 **A Multi-Platform Empirical Investigation into How Automated Speech Recognition Errors Propagate into Sentiment Analysis, Stance Classification, and Misinformation Alignment**
 
-<p>
-  <img src="https://img.shields.io/badge/Corpus-MonoTED_(846_Speakers)-1f425f?style=flat-square" alt="Corpus">
-  <img src="https://img.shields.io/badge/ASR_Systems-7_Commercial_Platforms-2b5b84?style=flat-square" alt="ASR Systems">
-  <img src="https://img.shields.io/badge/Tasks-Sentiment_%7C_Stance_%7C_Misinformation-3a7ca5?style=flat-square" alt="Tasks">
-  <img src="https://img.shields.io/badge/Python-3.9%2B-3776ab?style=flat-square" alt="Python">
+<p align="center">
+  <img src="https://img.shields.io/badge/Corpus-MonoTED_(846_Speakers_%7C_194h)-1b365d?style=for-the-badge" alt="Corpus">
+  <img src="https://img.shields.io/badge/ASR_Platforms-7_Commercial_Systems-244c7a?style=for-the-badge" alt="ASR Systems">
+  <img src="https://img.shields.io/badge/Downstream_Tasks-Sentiment_%7C_Stance_%7C_Misinformation-2e6396?style=for-the-badge" alt="Downstream Tasks">
+  <img src="https://img.shields.io/badge/Fairness_Audit-Gender_%7C_Race_%7C_L1%2FL2_%7C_WPS-387ab3?style=for-the-badge" alt="Fairness Audit">
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.9%2B-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Transformers-DistilBERT_%7C_BART-ff6f00?style=flat-square&logo=huggingface&logoColor=white" alt="Transformers">
+  <img src="https://img.shields.io/badge/Embeddings-LaBSE_%7C_MPNet-4a5568?style=flat-square" alt="Embeddings">
+  <img src="https://img.shields.io/badge/ML_Stack-Scikit--Learn_%7C_XGBoost-2b6cb0?style=flat-square&logo=scikitlearn&logoColor=white" alt="ML Stack">
+  <img src="https://img.shields.io/badge/Audio_Processing-Librosa_(16--d_Acoustic)-008080?style=flat-square" alt="Audio">
+  <img src="https://img.shields.io/badge/Lexical_Engine-FlashText_%7C_SVD-553c9a?style=flat-square" alt="Lexical">
+</p>
 [Overview](#1-project-overview) • [Methodology](#2-end-to-end-methodology) • [Cross-Platform Results](#3-key-results--cross-platform-rankings) • [Analytical Pipelines](#4-analytical-pipelines) • [Repository Structure](#5-repository-structure) • [Reproducibility](#6-getting-started--reproducibility)
 
 </div>
