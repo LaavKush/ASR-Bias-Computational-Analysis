@@ -26,7 +26,7 @@ This repository presents a systematic, multi-platform study evaluating **846 TED
 Our workflow spans five integrated stages—from multimodal data ingestion to cross-task fairness synthesis:
 
 <p align="center">
-  <img src="docs/Methodology.png" alt="End-to-End Research Methodology" width="100%">
+  <img src="Methodology.png" alt="End-to-End Research Methodology" width="100%">
 </p>
 
 ### Evaluated ASR Platforms
