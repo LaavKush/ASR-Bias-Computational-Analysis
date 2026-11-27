@@ -58,15 +58,6 @@ The analytical workflow spans five integrated stages—from multimodal data inge
   <br>
 </div>
 
-### Evaluated ASR Systems
-
-| Identifier | Commercial Platform | Mean Corpus WER ($\downarrow$) | Identifier | Commercial Platform | Mean Corpus WER ($\downarrow$) |
-| :--- | :--- | :---: | :--- | :--- | :---: |
-| **`YT`** | YouTube | `0.050` | **`BJ`** | BlueJeans | `0.081` |
-| **`MS`** | Microsoft Stream | `0.061` | **`ZM`** | Zoom | `0.083` |
-| **`FB`** | Facebook / Meta | `0.069` | **`GM`** | Google Meet | `0.087` |
-| **`WX`** | WebEx | `0.117` | — | — | — |
-
 ---
 
 ## 3. Key Results & Cross-Platform Rankings
